@@ -78,7 +78,9 @@ For technical specifications, prices and delivery terms see [Rusoku´s website](
 
 For a list of known bugs and caveats see tab [Issues]({{page.issues}}) in the GitHub repo.
 
-### License
+### Licenses
+
+#### MacCAN-TouCAN License
 
 MacCAN-TouCAN is free software: you can redistribute it and/or modify
 it under the terms of the GNU General Public License as published by
@@ -91,7 +93,13 @@ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 GNU General Public License for more details.
 
 You should have received a copy of the GNU General Public License
-along with MacCAN-TouCAN.  If not, see &lt;http://www.gnu.org/licenses/&gt;.
+along with MacCAN-TouCAN.  If not, see &lthttp://www.gnu.org/licenses/&gt;.
+
+#### MacCAN-Core License
+
+MacCAN-Core (which includes CAN API V3) is dual-licensed under the terms of the BSD 2-Clause "Simplified" License
+and under the terms of the GNU General Public License v3.0 (or any later version).
+The terms of the GNU General Public License v3.0 (or any later version) apply to this work, see above.
 
 ### Trademarks
 
