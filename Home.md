@@ -60,7 +60,7 @@ CAN&nbsp;API&nbsp;V3 is a wrapper specification by UV&nbsp;Software to have a un
 | - Dynamic library | :heavy_check_mark: | `libUVCANTOU.dylib`, `libTouCAN.dylib` |
 | - Static library  | :heavy_check_mark: | `libUVCANTOU.a`, `libTouCAN.a` |
 | - Source code     | :heavy_check_mark: | GPL-3.0-or-later |
-| - Apple silicon   | :grey_question: | _not tested_ |
+| - Apple silicon   | :heavy_check_mark: | and Intel architecture |
 | - Swift wrapper   | :heavy_check_mark: | Swift 5.4 (including SPM) |
 | - Python wrapper  | :heavy_check_mark: | Python 2.7 and 3.8 |
 | - Windows wrapper | :heavy_check_mark: | _not available_ |
@@ -116,5 +116,3 @@ _If you connect your CAN device to a real CAN network when using this library, y
 
 E-Mail: mailto://info@mac.can.com \
 Internet: https://www.mac-can.com
-
-##### *Enjoy!*
