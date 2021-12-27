@@ -56,12 +56,12 @@ CAN&nbsp;API&nbsp;V3 is a wrapper specification by UV&nbsp;Software to have a un
 | - Buffered write     | :heavy_check_mark: | _buffer size depends on the hardware_ |
 | Software Development Kit: | | | |
 | - VSCP CANAL API  | :x: | _not available_ |
-| - CAN API V3      | :heavy_check_mark: | [C API and C++ API](/wrapper/canapi-v3/) by UV&nbsp;Software |
+| - CAN API V3      | :heavy_check_mark: | [C API and C++ API](https://mac-can.github.io/wrapper/canapi-v3/) by UV&nbsp;Software |
 | - Dynamic library | :heavy_check_mark: | `libUVCANTOU.dylib`, `libTouCAN.dylib` |
 | - Static library  | :heavy_check_mark: | `libUVCANTOU.a`, `libTouCAN.a` |
 | - Source code     | :heavy_check_mark: | GPL-3.0-or-later |
 | - Apple silicon   | :heavy_check_mark: | and Intel architecture |
-| - Swift wrapper   | :heavy_check_mark: | Swift 5.4 (including SPM) |
+| - Swift wrapper   | :heavy_check_mark: | Swift 5.5 (including SPM) |
 | - Python wrapper  | :heavy_check_mark: | Python 2.7 and 3.8 |
 | - Windows wrapper | :heavy_check_mark: | _not available_ |
 | - Utilities       | :heavy_check_mark: | CLI utilities `can_moni` and `can_test`|
@@ -76,7 +76,7 @@ For technical specifications, prices and delivery terms see [Rusoku´s website](
 
 ### Known Bugs and Caveats
 
-For a list of known bugs and caveats see tab [Issues]({{page.issues}}) in the GitHub repo.
+For a list of known bugs and caveats see tab [Issues](https://github.com/mac-can/RusokuCAN/issues) in the GitHub repo.
 
 ### Licenses
 
