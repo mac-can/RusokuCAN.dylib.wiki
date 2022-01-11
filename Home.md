@@ -1,6 +1,6 @@
 ### macOS&reg; User-Space Driver for TouCAN USB Interfaces from Rusoku
 
-_Copyright &copy; 2020-2021  Uwe Vogt, UV Software, Berlin (info@mac-can.com)_ \
+_Copyright &copy; 2020-2022  Uwe Vogt, UV Software, Berlin (info@mac-can.com)_ \
 _All rights reserved._
 
 # Running CAN on Mac&reg;
@@ -66,6 +66,55 @@ CAN&nbsp;API&nbsp;V3 is a wrapper specification by UV&nbsp;Software to have a un
 | - Windows wrapper | :heavy_check_mark: | _not available_ |
 | - Utilities       | :heavy_check_mark: | CLI utilities `can_moni` and `can_test`|
 | - Examples        | :heavy_check_mark: | C, C++, Swift, Python |
+
+#### Available Properties
+
+| Property                        | Datatype  | since  | Description |
+| ------------------------------- |:---------:|:------:| ----------- |
+| CANPROP_GET_SPEC                | uint16_t  | v0.1   | Version of the wrapper specification |
+| CANPROP_GET_VERSION             | uint16_t  | v0.1   | Version number of the library |
+| CANPROP_GET_PATCH_NO            | uint8_t   | v0.1   | Patch number of the library |
+| CANPROP_GET_BUILD_NO            | uint32_t  | v0.1   | Build number of the library |
+| CANPROP_GET_LIBRARY_ID          | int32_t   | v0.1   | Library id of the library |
+| CANPROP_GET_LIBRARY_VENDOR      | char[256] | v0.1   | Vendor name of the library |
+| CANPROP_GET_LIBRARY_DLLNAME     | char[256] | v0.1   | File name of the library DLL |
+| CANPROP_GET_DEVICE_CHANNEL      | int32_t   | v0.1   | Device type of the CAN interface |
+| CANPROP_GET_DEVICE_NAME         | char[256] | v0.1   | Device name of the CAN interface |
+| CANPROP_GET_DEVICE_VENDOR       | char[256] | v0.1   | Vendor name of the CAN interface |
+| CANPROP_GET_DEVICE_DLLNAME      | char[256] | v0.2   | File name of the CAN interface DLL |
+| CANPROP_GET_DEVICE_PARAM        | char[256] | (n/a)  | Device parameter of the CAN interface |
+| CANPROP_GET_OP_CAPABILITY       | uint8_t   | v0.1   | Supported operation modes of the CAN controller |
+| CANPROP_GET_OP_MODE             | uint8_t   | v0.1   | Active operation mode of the CAN controller |
+| CANPROP_GET_BITRATE         | can_bitrate_t | v0.1   | Active bit-rate of the CAN controller |
+| CANPROP_GET_SPEED             | can_speed_t | v0.1   | Active bus speed of the CAN controller |
+| CANPROP_GET_STATUS              | uint8_t   | v0.1   | Current status register of the CAN controller |
+| CANPROP_GET_BUSLOAD             | uint8_t   | v0.1   | Current bus load of the CAN controller(in [1/100]) |
+| CANPROP_GET_NUM_CHANNELS        | uint8_t   | (n/a)  | Numbers of CAN channels on the CAN interface |
+| CANPROP_GET_CAN_CHANNEL         | uint8_t   | (n/a)  | Active CAN channel on the CAN interface |
+| CANPROP_GET_CAN_CLOCKS        | int32_t[64] | (n/a)  | Supported CAN clocks (in [Hz]) |
+| CANPROP_GET_TX_COUNTER          | uint64_t  | v0.1   | Total number of sent messages |
+| CANPROP_GET_RX_COUNTER          | uint64_t  | v0.1   | Total number of received messages |
+| CANPROP_GET_ERR_COUNTER         | uint64_t  | v0.1   | Total number of received error frames |
+| CANPROP_GET_RCV_QUEUE_SIZE      | uint32_t  | (n/a)  | Maximum number of message the receive queue can hold |
+| CANPROP_GET_RCV_QUEUE_HIGH      | uint32_t  | (n/a)  | Maximum number of message the receive queue has hold |
+| CANPROP_GET_RCV_QUEUE_OVFL      | uint64_t  | (n/a)  | Overflow counter of the receive queue |
+| CANPROP_GET_FLT_11BIT_CODE      | int32_t   | (n/a)  | Acceptance filter code of 11-bit identifier |
+| CANPROP_GET_FLT_11BIT_MASK      | int32_t   | (n/a)  | Acceptance filter mask of 11-bit identifier |
+| CANPROP_GET_FLT_29BIT_CODE      | int32_t   | (n/a)  | Acceptance filter code of 29-bit identifier |
+| CANPROP_GET_FLT_29BIT_MASK      | int32_t   | (n/a)  | Acceptance filter mask of 29-bit identifier |
+| CANPROP_SET_FLT_11BIT_CODE      | int32_t   | (n/a)  | Set value for acceptance filter code of 11-bit identifier |
+| CANPROP_SET_FLT_11BIT_MASK      | int32_t   | (n/a)  | Set value for acceptance filter mask of 11-bit identifier |
+| CANPROP_SET_FLT_29BIT_CODE      | int32_t   | (n/a)  | Set value for acceptance filter code of 29-bit identifier |
+| CANPROP_SET_FLT_29BIT_MASK      | int32_t   | (n/a)  | Set value for acceptance filter mask of 29-bit identifier |
+| CANPROP_SET_FIRST_CHANNEL       | `NULL`    | v0.2.2 | Set index to the first entry in the interface list |
+| CANPROP_SET_NEXT_CHANNEL        | `NULL`    | v0.2.2 | Set index to the next entry in the interface list |
+| CANPROP_GET_CHANNEL_NO          | int32_t   | v0.2.2 | Get channel no. at actual index in the interface list |
+| CANPROP_GET_CHANNEL_NAME        | char[256] | v0.2.2 | Get channel name at actual index in the interface list |
+| CANPROP_GET_CHANNEL_DLLNAME     | char[256] | v0.2.2 | Get file name of the DLL at actual index in the interface list |
+| CANPROP_GET_CHANNEL_VENDOR_ID   | int32_t   | v0.2.2 | Get library id at actual index in the interface list |
+| CANPROP_GET_CHANNEL_VENDOR_NAME | char[256] | v0.2.2 | Get vendor name at actual index in the interface list |
+| CANPROP_GET_VENDOR_PROP         | void*     | v0.1   | Get a vendor-specific property value |
+| CANPROP_SET_VENDOR_PROP         | void*     | v0.1   | Set a vendor-specific property value |
 
 ### Supported Devices
 
