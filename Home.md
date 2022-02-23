@@ -1,7 +1,6 @@
-### macOS&reg; User-Space Driver for TouCAN USB Interfaces from Rusoku
+### macOS&reg; User-Space Driver and SDK for TouCAN USB Interfaces from Rusoku
 
 _Copyright &copy; 2020-2022  Uwe Vogt, UV Software, Berlin (info@mac-can.com)_ \
-_All rights reserved._
 
 # Running CAN on Mac&reg;
 
@@ -125,7 +124,7 @@ For technical specifications, prices and delivery terms see [Rusoku´s website](
 
 ### Known Bugs and Caveats
 
-For a list of known bugs and caveats see tab [Issues](https://github.com/mac-can/RusokuCAN/issues) in the GitHub repo.
+For a list of known bugs and caveats see tab [Issues](https://github.com/mac-can/RusokuCAN.dylib/issues) in the GitHub repo.
 
 ### Licenses
 
