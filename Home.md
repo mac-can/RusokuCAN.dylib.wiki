@@ -1,6 +1,6 @@
 ### macOS&reg; User-Space Driver and SDK for TouCAN USB Interfaces from Rusoku
 
-_Copyright &copy; 2020-2022  Uwe Vogt, UV Software, Berlin (info@mac-can.com)_ \
+_Copyright &copy; 2020-2024 Uwe Vogt, UV Software, Berlin (info@mac-can.com)_ \
 
 # Running CAN on Mac&reg;
 
@@ -25,14 +25,14 @@ CAN&nbsp;API&nbsp;V3 is a wrapper specification by UV&nbsp;Software to have a un
 | CAN FD                   | :x: |  Flexible Data-rate CAN |
 | Bit-rate, CAN 2.0        | :heavy_check_mark: | high speed: up to 1 Mbps |
 | Bit-rate, CAN FD         | :x: | nominal: up to 1 Mbps <br/> data phase: up to 8 Mbps |
-| 11-bit identifier (STD)  | :heavy_check_mark: | CAN 2.0 and CAN FD |
-| 29-bit identifier (XTD)  | :heavy_check_mark: | CAN 2.0 and CAN FD |
-| Remote frames (RTR)      | :heavy_check_mark: | CAN 2.0 only |
-| Error frames (ERR)       | :heavy_check_mark: | CAN 2.0 and CAN FD |
+| 11-bit identifier (STD)  | :heavy_check_mark: | CAN 2.0 |
+| 29-bit identifier (XTD)  | :heavy_check_mark: | CAN 2.0 |
+| Remote frames (RTR)      | :heavy_check_mark: | CAN 2.0 |
+| Error frames (ERR)       | :heavy_check_mark: | CAN 2.0 |
 | Error indicator (ESI)    | :x: | CAN FD only |
 | Bit-rate switching (BRS) | :x: | CAN FD only |
-| Listen-only mode (MON)   | :heavy_check_mark: | CAN 2.0 and CAN FD |
-| Identifier filtering     | :x: | CAN 2.0 and CAN FD |
+| Listen-only mode (MON)   | :heavy_check_mark: | CAN 2.0 |
+| Identifier filtering     | :heavy_check_mark: | CAN 2.0, Std. and Xtd. IDs |
 | Operation modes: | | | |
 | - Monitor mode enable/disable (MON)        | :heavy_check_mark: | disabled by default |
 | - Error frames enable/disable (ERR)        | :heavy_check_mark: | disabled by default |
@@ -40,8 +40,8 @@ CAN&nbsp;API&nbsp;V3 is a wrapper specification by UV&nbsp;Software to have a un
 | - Extended frames disable/enable (NXTD)    | :x: | _not supported_ |
 | - Shared access enable/disable (SHRD)      | :x: | _not supported_ |
 | - Non-ISO CAN FD enable/disable (NISO)     | :x: | _not supported_ |
-| - Bit-rate switching enable/disable (BRSE) | :x: | disabled by default |
-| - CAN FD operation enable/disable (FDOE)   | :x: | disabled by default |
+| - Bit-rate switching enable/disable (BRSE) | :x: | _not supported_ |
+| - CAN FD operation enable/disable (FDOE)   | :x: | _not supported_ |
 | Bit-rate settings: | | | |
 | - Pre-defined bit-timing indexes | :heavy_check_mark: | acc. CiA CANopen specification |
 | - BTR register values            | :heavy_check_mark: | register fields:<br/>- `freq` (clock frequency in [Hz])<br/>- `brp` (bit-rate prescaler)<br/>- `tseg1` (time segment 1)<br/>- `tseg2` (time segment 2)<br/>- `sjw` (synchronization jump width)<br/>- `sam` (number of samples) |
@@ -58,10 +58,10 @@ CAN&nbsp;API&nbsp;V3 is a wrapper specification by UV&nbsp;Software to have a un
 | - CAN API V3      | :heavy_check_mark: | [C API and C++ API](https://mac-can.github.io/wrapper/canapi-v3/) by UV&nbsp;Software |
 | - Dynamic library | :heavy_check_mark: | `libUVCANTOU.dylib`, `libTouCAN.dylib` |
 | - Static library  | :heavy_check_mark: | `libUVCANTOU.a`, `libTouCAN.a` |
-| - Source code     | :heavy_check_mark: | GPL-3.0-or-later |
+| - Source code     | :heavy_check_mark: | BDS-2-Clause or GPL-3.0-or-later |
 | - Apple silicon   | :heavy_check_mark: | and Intel architecture |
 | - Swift wrapper   | :heavy_check_mark: | Swift 5.5 (including SPM) |
-| - Python wrapper  | :heavy_check_mark: | Python 2.7 and 3.8 |
+| - Python wrapper  | :heavy_check_mark: | Python 3.8 |
 | - Windows wrapper | :heavy_check_mark: | _not available_ |
 | - Utilities       | :heavy_check_mark: | CLI utilities `can_moni` and `can_test`|
 | - Examples        | :heavy_check_mark: | C, C++, Swift, Python |
@@ -97,14 +97,11 @@ CAN&nbsp;API&nbsp;V3 is a wrapper specification by UV&nbsp;Software to have a un
 | CANPROP_GET_RCV_QUEUE_SIZE      | uint32_t  | (n/a)  | Maximum number of message the receive queue can hold |
 | CANPROP_GET_RCV_QUEUE_HIGH      | uint32_t  | (n/a)  | Maximum number of message the receive queue has hold |
 | CANPROP_GET_RCV_QUEUE_OVFL      | uint64_t  | (n/a)  | Overflow counter of the receive queue |
-| CANPROP_GET_FLT_11BIT_CODE      | int32_t   | (n/a)  | Acceptance filter code of 11-bit identifier |
-| CANPROP_GET_FLT_11BIT_MASK      | int32_t   | (n/a)  | Acceptance filter mask of 11-bit identifier |
-| CANPROP_GET_FLT_29BIT_CODE      | int32_t   | (n/a)  | Acceptance filter code of 29-bit identifier |
-| CANPROP_GET_FLT_29BIT_MASK      | int32_t   | (n/a)  | Acceptance filter mask of 29-bit identifier |
-| CANPROP_SET_FLT_11BIT_CODE      | int32_t   | (n/a)  | Set value for acceptance filter code of 11-bit identifier |
-| CANPROP_SET_FLT_11BIT_MASK      | int32_t   | (n/a)  | Set value for acceptance filter mask of 11-bit identifier |
-| CANPROP_SET_FLT_29BIT_CODE      | int32_t   | (n/a)  | Set value for acceptance filter code of 29-bit identifier |
-| CANPROP_SET_FLT_29BIT_MASK      | int32_t   | (n/a)  | Set value for acceptance filter mask of 29-bit identifier |
+| CANPROP_GET_FILTER_11BIT        | uint64_t  | v0.3   | Acceptance filter code and mask for 11-bit identifier |
+| CANPROP_GET_FILTER_29BIT        | uint64_t  | v0.3   | Acceptance filter code and mask for 29-bit identifier |
+| CANPROP_SET_FILTER_11BIT        | uint64_t  | v0.3   | Set value for acceptance filter code and mask for 11-bit identifier |
+| CANPROP_SET_FILTER_29BIT        | uint64_t  | v0.3   | Set value for acceptance filter code and mask for 29-bit identifier |
+| CANPROP_SET_FILTER_RESET        | `NULL`    | v0.3   | Reset acceptance filter code and mask to default values |
 | CANPROP_SET_FIRST_CHANNEL       | `NULL`    | v0.2.2 | Set index to the first entry in the interface list |
 | CANPROP_SET_NEXT_CHANNEL        | `NULL`    | v0.2.2 | Set index to the next entry in the interface list |
 | CANPROP_GET_CHANNEL_NO          | int32_t   | v0.2.2 | Get channel no. at actual index in the interface list |
@@ -126,35 +123,24 @@ For technical specifications, prices and delivery terms see [Rusoku´s website](
 
 For a list of known bugs and caveats see tab [Issues](https://github.com/mac-can/RusokuCAN.dylib/issues) in the GitHub repo.
 
-### Licenses
+### CAN API V3 Reference
 
-#### MacCAN-TouCAN License
+A generic documentation of the CAN API V3 application programming interface can be found [here](https://uv-software.github.io/CANAPI-Docs/#/).
 
-MacCAN-TouCAN is free software: you can redistribute it and/or modify
-it under the terms of the GNU General Public License as published by
-the Free Software Foundation, either version 3 of the License, or
-(at your option) any later version.
+### Dual-License
 
-MacCAN-TouCAN is distributed in the hope that it will be useful,
-but WITHOUT ANY WARRANTY; without even the implied warranty of
-MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-GNU General Public License for more details.
-
-You should have received a copy of the GNU General Public License
-along with MacCAN-TouCAN.  If not, see &lthttp://www.gnu.org/licenses/&gt;.
-
-#### MacCAN-Core License
-
-MacCAN-Core (which includes CAN API V3) is dual-licensed under the terms of the BSD 2-Clause "Simplified" License
+Except where otherwise noted, this work is dual-licensed under the terms of the BSD 2-Clause "Simplified" License
 and under the terms of the GNU General Public License v3.0 (or any later version).
-The terms of the GNU General Public License v3.0 (or any later version) apply to this work, see above.
+You can choose between one of them if you use these portions of this work in whole or in part.
+
+`SPDX-License-Identifier: BSD-2-Clause OR GPL-3.0-or-later`
 
 ### Trademarks
 
 Mac and macOS are trademarks of Apple Inc., registered in the U.S. and other countries. \
 Windows is a registered trademark of Microsoft Corporation in the United States and/or other countries. \
 Linux is a registered trademark of Linus Torvalds. \
-All other company, product and service names mentioned herein are trademarks, registered trademarks or service marks of their respective owners.
+All other company, product and service names mentioned herein may be trademarks, registered trademarks, or service marks of their respective owners.
 
 ### Hazard Note
 
